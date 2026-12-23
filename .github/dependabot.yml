@@ -1,0 +1,14 @@
+version: 2
+registries:
+  harvinderorg-packages:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token:  ${{secrets.SHARED_PKG_TOKEN}}
+updates:
+  - package-ecosystem: npm
+    directory: /
+    registries: [harvinderorg-packages]
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: "@harvinderorg/*"
